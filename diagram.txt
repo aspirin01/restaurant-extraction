@@ -1,0 +1,57 @@
+flowchart TD
+    subgraph "Data Sources"
+        DS1["Websites"]
+        DS2["Online Platforms"]
+        DS3["Public Datasets"]
+        DS4["Unstructured Documents"]
+    end
+
+    subgraph "Discovery Layer"
+        D1["Source Discovery Agent<br/>(SLM)"]
+        D2["URL/Document Crawler<br/>(SLM)"]
+        D3["Content Classifier<br/>(SLM)"]
+    end
+
+    subgraph "Extraction Layer"
+        E1["Menu Extraction<br/>(SLM)"]
+        E2["Contact Info Extraction<br/>(SLM)"]
+        E3["Location Extraction<br/>(SLM)"]
+        E4["Hours Extraction<br/>(SLM)"]
+        E5["Reviews Extraction<br/>(SLM)"]
+    end
+
+    subgraph "Validation Layer"
+        V1["Schema Validator<br/>(SLM)"]
+        V2["Consistency Checker<br/>(SLM)"]
+        V3["Completeness Evaluator<br/>(SLM)"]
+        V4["Synthesis Agent<br/>(LLM - Optional)"]
+    end
+
+    subgraph "Storage Layer"
+        S1["Document Store"]
+        S2["Structured Database"]
+        S3["Metadata Repository"]
+    end
+
+    subgraph "Orchestration"
+        O1["Task Scheduler"]
+        O2["Agent Coordinator"]
+        O3["Error Handler"]
+        O4["Monitoring System"]
+    end
+
+    DS1 & DS2 & DS3 & DS4 --> D1
+    D1 --> D2
+    D2 --> D3
+    D3 --> E1 & E2 & E3 & E4 & E5
+    E1 & E2 & E3 & E4 & E5 --> V1
+    V1 --> V2
+    V2 --> V3
+    V3 --> V4
+    V4 --> S1 & S2
+    S1 & S2 --> S3
+    
+    O1 & O2 & O3 & O4 <--> D1 & D2 & D3
+    O1 & O2 & O3 & O4 <--> E1 & E2 & E3 & E4 & E5
+    O1 & O2 & O3 & O4 <--> V1 & V2 & V3 & V4
+    O1 & O2 & O3 & O4 <--> S1 & S2 & S3

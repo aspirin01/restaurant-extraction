@@ -1,0 +1,228 @@
+{
+    "restaurant_id": "string",
+    "metadata": {
+      "created_at": "datetime",
+      "updated_at": "datetime",
+      "version": "integer",
+      "confidence_score": "float",
+      "completeness_score": "float"
+    },
+    "basic_info": {
+      "name": {
+        "value": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "description": {
+        "value": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "establishment_year": {
+        "value": "integer",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "cuisine_types": [
+        {
+          "value": "string",
+          "sources": ["string"],
+          "confidence": "float"
+        }
+      ],
+      "price_range": {
+        "value": "enum(budget, mid-range, premium, luxury)",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "chain_info": {
+        "is_chain": "boolean",
+        "chain_name": "string",
+        "branch_identifier": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      }
+    },
+    "contact_info": {
+      "phone_numbers": [
+        {
+          "value": "string",
+          "type": "enum(primary, secondary, reservation, delivery)",
+          "sources": ["string"],
+          "confidence": "float"
+        }
+      ],
+      "email": {
+        "value": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "website": {
+        "value": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "social_media": [
+        {
+          "platform": "string",
+          "handle": "string",
+          "url": "string",
+          "sources": ["string"],
+          "confidence": "float"
+        }
+      ]
+    },
+    "location": {
+      "address": {
+        "full_address": "string",
+        "street": "string",
+        "locality": "string",
+        "city": "string",
+        "state": "string",
+        "postal_code": "string",
+        "country": "string",
+        "landmark": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "geo_coordinates": {
+        "latitude": "float",
+        "longitude": "float",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "multiple_outlets": "boolean",
+      "region": "string"
+    },
+    "operating_hours": [
+      {
+        "day": "enum(monday, tuesday, wednesday, thursday, friday, saturday, sunday)",
+        "open_time": "string",
+        "close_time": "string",
+        "is_closed": "boolean",
+        "special_hours": "boolean",
+        "special_hours_reason": "string",
+        "sources": ["string"],
+        "confidence": "float"
+      }
+    ],
+    "menu": {
+      "last_updated": "datetime",
+      "categories": [
+        {
+          "name": "string",
+          "items": [
+            {
+              "name": "string",
+              "description": "string",
+              "price": "float",
+              "currency": "string",
+              "vegetarian": "boolean",
+              "vegan": "boolean",
+              "spice_level": "integer",
+              "popular": "boolean",
+              "image_url": "string",
+              "allergens": ["string"],
+              "sources": ["string"],
+              "confidence": "float"
+            }
+          ]
+        }
+      ],
+      "sources": ["string"],
+      "confidence": "float"
+    },
+    "ratings_and_reviews": {
+      "aggregate_rating": {
+        "value": "float",
+        "count": "integer",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "ratings_breakdown": {
+        "food": "float",
+        "service": "float",
+        "ambience": "float",
+        "value_for_money": "float",
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "reviews": [
+        {
+          "text": "string",
+          "rating": "float",
+          "author": "string",
+          "date": "datetime",
+          "source": "string",
+          "confidence": "float"
+        }
+      ]
+    },
+    "facilities_and_services": {
+      "features": [
+        {
+          "name": "enum(parking, wifi, outdoor_seating, air_conditioning, wheelchair_accessible, etc)",
+          "available": "boolean",
+          "description": "string",
+          "sources": ["string"],
+          "confidence": "float"
+        }
+      ],
+      "payment_methods": [
+        {
+          "type": "string",
+          "accepted": "boolean",
+          "sources": ["string"],
+          "confidence": "float"
+        }
+      ],
+      "delivery_options": {
+        "offers_delivery": "boolean",
+        "delivery_platforms": [
+          {
+            "name": "string",
+            "url": "string",
+            "sources": ["string"],
+            "confidence": "float"
+          }
+        ],
+        "sources": ["string"],
+        "confidence": "float"
+      },
+      "reservation_options": {
+        "accepts_reservations": "boolean",
+        "reservation_platforms": [
+          {
+            "name": "string",
+            "url": "string",
+            "sources": ["string"],
+            "confidence": "float"
+          }
+        ],
+        "sources": ["string"],
+        "confidence": "float"
+      }
+    },
+    "source_tracking": {
+      "sources": [
+        {
+          "source_id": "string",
+          "source_type": "enum(website, platform, dataset, document)",
+          "source_url": "string",
+          "extraction_date": "datetime",
+          "reliability_score": "float"
+        }
+      ],
+      "extraction_metadata": {
+        "extraction_pipeline_version": "string",
+        "extraction_duration_ms": "integer",
+        "agent_versions": {
+          "menu_extraction": "string",
+          "contact_extraction": "string",
+          "location_extraction": "string",
+          "hours_extraction": "string",
+          "reviews_extraction": "string"
+        }
+      }
+    }
+  }
